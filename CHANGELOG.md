@@ -58,3 +58,8 @@
 ## 1.0.7
 - Fixed the hostile drone still being drinkable
 - Added the `AllowPitonsAndRebar` and `AllowComputers` settings (both are off by default)
+
+## 1.1.0
+- Fixed the mod not working after recent game updates
+- Fixed the bug hands throwing an error every frame on the current game version
+- Fixed wing injuries and wet wings being lost and bug hearing turning off when continuing from a saved run

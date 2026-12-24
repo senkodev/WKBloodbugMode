@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace BloodbugMode
 {
@@ -12,7 +13,12 @@ namespace BloodbugMode
         public override void Initialize(Perk p, bool firstTime)
         {
             base.Initialize(p, firstTime);
-            controller = ENT_Player.GetPlayer().gameObject.AddComponent<BloodbugController>();
+            GameObject body = ENT_Player.GetPlayer().gameObject;
+            controller = body.GetComponent<BloodbugController>();
+            if (controller == null || !controller.Stay())
+            {
+                controller = body.AddComponent<BloodbugController>();
+            }
         }
 
         public override void OnDestroy(Perk p)

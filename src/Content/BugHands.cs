@@ -59,7 +59,8 @@ namespace BloodbugMode
                 allowedSpecialtyPoses = new List<string>(),
                 globalSecondary = new List<Cosmetic_HandItem.SwapSprite.SecondaryTextures>(),
                 swapSprites = new List<Cosmetic_HandItem.SwapSprite>(),
-                interactSwaps = new List<Cosmetic_HandItem.InteractSwap>()
+                interactSwaps = new List<Cosmetic_HandItem.InteractSwap>(),
+                materialOverrides = new Cosmetic_HandItem.MaterialOverrides()
             };
             var swapsByName = new Dictionary<string, List<Cosmetic_HandItem.SwapSprite>>();
 

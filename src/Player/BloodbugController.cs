@@ -19,6 +19,8 @@ namespace BloodbugMode
         private ENT_Player player;
         private bool active;
         private bool leaving;
+        private bool gone;
+        private bool perksReloaded;
         private int surfaceMask;
 
         public FlightState State { get; private set; }
@@ -44,6 +46,14 @@ namespace BloodbugMode
         internal void Leave()
         {
             leaving = true;
+        }
+
+        internal bool Stay()
+        {
+            if (gone) return false;
+            leaving = false;
+            perksReloaded = true;
+            return true;
         }
 
         private void Awake()
@@ -74,8 +84,18 @@ namespace BloodbugMode
                 {
                     RemoveDebuffs();
                 }
+                gone = true;
                 Destroy(this);
                 return;
+            }
+
+            if (perksReloaded)
+            {
+                perksReloaded = false;
+                if (active)
+                {
+                    GivePerks();
+                }
             }
 
             if (!player.dead && !active)
